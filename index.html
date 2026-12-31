@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="it"><meta charset="utf-8"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="Follia 2026"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2026: Follia o Falso?</title>
+<style>
+*{box-sizing:border-box;margin:0}
+body{background:#1b257f;color:#fff;font:600 clamp(16px,1.7vw,30px)/1.35 "Avenir Next",system-ui,sans-serif;min-height:100vh;padding:3vh 4vw;display:flex;flex-direction:column;gap:3vh}
+h1{font:900 8vw/1 "Avenir Next Condensed","Avenir Next",sans-serif}
+button,input,select{font:inherit;border:0;border-radius:.3em;padding:.4em .9em}
+button{cursor:pointer;background:#fff;color:#141b5c}
+button:focus-visible{outline:4px solid #ffd23f}
+main{flex:1;display:flex;flex-direction:column;justify-content:center;gap:3vh}
+#q{font-size:3.4vw;line-height:1.2;max-width:28em}
+.row{display:flex;flex-wrap:wrap;gap:.8em;align-items:center}
+.ans{flex:1;text-align:center;padding:.6em;font-size:2.2vw;border-radius:.3em;background:#ff4f7b}
+.ans+.ans{background:#0b0f33}
+.dim{opacity:.2}
+.team{border:3px solid #fff5;border-radius:.4em;padding:.4em .7em;flex:1}
+.team b{font-size:1.8em;color:#ffd23f;margin-right:.4em}
+.team button{font-size:.75em}
+.on{background:#ffd23f}
+a{color:#ffd23f}
+#t{font-size:2em;color:#ffd23f;font-variant-numeric:tabular-nums}
+button.ans{color:#fff}.now{background:#ffd23f;color:#141b5c}.now b{color:#141b5c}h2{font-size:2.6vw;color:#ffd23f}
+</style>
+<main id="m"></main><div class="row" id="s"></div>
+<script>
+const SRC={M:"https://www.spazio50.org/i-fatti-del-2026/",N:"https://goodmorningamerica.com/culture/live-updates/oscars-2026-130977802",O:"https://abc7chicago.com/story/nasa-unveils-1st-images-new-roman-space-telescope/20129454/",P:"https://www.exibart.com/libri-ed-editoria/michele-mari-vince-il-premio-strega-2026-dopo-le-polemiche-della-vigilia/",R:"https://it.wikipedia.org/wiki/2026",T:"https://www.tribuneindia.com/news/in-depth/techtonic-12-top-tech-stories-of-2026/",U:"https://www.globalist.it/sport/2026/12/25/luci-e-ombre-dello-sport-il-2026-italiano-tra-trionfi-e-delusioni/",W:"https://en.wikipedia.org/wiki/2026_in_Italy",Y:"https://www.sanmarinortv.sm/news/attualita-c4/il-2026-raccontato-da-san-marino-rtv-un-anno-di-notizie-ed-eventi-storici-a300365",A:"https://lifestyleblog.it/blog/2026/12/tecnologia-2026-iphone-duo-siri-ai-gta-6-crisi-ram",B:"https://www.techrepublic.com/article/news-biggest-tech-stories-2026/",C:"https://blog.fxcc.com/it/2026-the-year-geopolitics-ran-the-market",D:"https://rankiapro.com/it/insights/10-momenti-chiave-2026-mercati-finanziari/",E:"https://www.ansa.it/sito/notizie/mondo/2026/10/05/premi-nobel-2026_9b1c2f83-617b-4a3c-b2f6-53593127b6c1.html",G:"https://www.ansa.it/sito/notizie/cultura/libri/agenda/2026/07/09/michele-mari-vince-il-premio-strega-2026_03e17cfd-4d1a-4215-9cd7-dd9b9e915f55.html",H:"https://www.letteratitudine.it/category/premi-letterari/",I:"https://tg24.sky.it/cronaca/2026/12/29/notizie-fatti-cronaca-2026",J:"https://en.wikipedia.org/wiki/Super_El_Ni%C3%B1o_events",K:"https://quifinanza.it/date/cat/innovazione/2026/",L:"https://www.vinetur.com/it/20261119111506/the-eu-s-2026-wine-harvest-is-set-to-rank-among-the-century-s-three-smallest.html",n:"https://physics.aps.org/articles/v19/139",r:"https://www.mpg.de/27130570",w:"https://en.wikipedia.org/wiki/2026_in_science",t:"https://tldrdailynews.com/news/science/science/2026-science-review-artemis-ii-record-ai-math-proofs-and-new-species-q-cjam3jt",o:"https://www.firstonline.info/sport-il-2026-e-stato-un-anno-di-trionfi-per-litalia-da-kimi-antonelli-a-sinner-da-brignone-a-iapichino-una-nuova-generazione-di-campioni/",b:"https://www.radiobrunolombardia.it/sport-italiano-2026/",p:"https://en.wikipedia.org/wiki/2026_Winter_Paralympics",z:"https://www.quizprep.co.uk/quiz-of-the-year-2026/",s:"https://en.wikipedia.org/wiki/Sanremo_Music_Festival_2026",e:"https://en.wikipedia.org/wiki/Italy_in_the_Eurovision_Song_Contest_2026",k:"https://www.hellomagazine.com/us/889572/oscars-2026-winners-best-moments-live/",c:"https://www.rbcasting.com/flash-news/2026/12/30/cinetel-nel-2026-crescono-incassi-e-presenze/",v:"https://evoke.ie/2026/12/28/entertainment/the-pics-that-defined-2026",y:"https://www.yahoo.com/entertainment/articles/most-surprising-bizarre-pop-culture-140000851.html",a:"https://www.avclub.com/best-worst-weirdest-moments-of-2026-harry-potter-stranger-things-kennedy-center-ai-val-kilmer",i:"https://www.lasestina.unimi.it/layout-2/apertura/un-anno-in-dieci-eventi-i-momenti-che-hanno-segnato-il-2026-in-italia/",d:"https://www.ilsussidiario.net/news/i-fatti-del-2026-le-notizie-e-gli-eventi-piu-importanti-dellanno-in-italia-e-nel-mondo/3033442/",g:"https://uk.news.yahoo.com/38-shocking-moments-2026-capture-171602509.html",h:"https://www.theroot.com/the-most-surprising-moments-of-2026-2000140245",j:"https://www.yahoo.com/lifestyle/food-drink/articles/26-weird-incredible-things-learned-213000058.html",1:"https://www.assinews.it/11/2026/vino-italia-al-primo-posto-tra-i-produttori-ma-gli-eventi-climatici-frenano-la-produzione-mondiale/660125637/",2:"https://www.unioneitalianavini.it/approfondimenti-tematici/news/vendemmia-2026-regioni-anticipo-uve-sane",3:"https://www.insiemenews.it/2026/09/01/vendemmia-2026-anticipata-e-incerta/",4:"https://winenews.it/it/vendemmia-2026-produzione-mondiale-di-vino-tra-220-e-230-milioni-di-ettolitri-le-prime-stime-oiv_608161/",5:"https://www.igrandivini.com/news/vendemmia-2026-dati-ufficiali-proroga-dichiarazioni/"};
+let Q=`Tecnologia|V|Due gruppi di ricerca, in Europa e in Cina, hanno fatto funzionare i primi orologi nucleari.|Usano il torio-229.|n
+Tecnologia|F|I primi orologi nucleari battono già in precisione i migliori orologi atomici.|Devono ancora migliorare per eguagliarli.|n
+Tecnologia|V|L’intelligenza artificiale ha prodotto progressi su problemi matematici storici come le equazioni di Navier-Stokes.|Le dimostrazioni restano difficili da verificare.|t
+Curiosità|V|Tra le nuove specie descritte ci sono un gatto in Bolivia e una scimmia in Congo.|Scoperte citate nei bilanci scientifici.|t
+Scienza|V|Con Artemis II gli esseri umani sono arrivati più lontani dalla Terra che mai.|Circa 406.000 km, il 6 aprile.|w
+Scienza|F|Gli astronauti di Artemis II hanno camminato sulla Luna.|Hanno solo girato attorno alla Luna.|t
+Scienza|V|Il nuovo telescopio spaziale Roman ha già mandato le sue prime immagini.|Presentate il 7 dicembre.|r
+Scienza|F|Il telescopio spaziale Roman è stato messo in orbita attorno alla Luna.|Osserva dal punto L2, a 1,5 milioni di km.|r
+Scienza|F|Il Nobel per la Fisica è andato agli inventori dell’orologio nucleare.|È andato a Francis Halzen, per i neutrini.|w
+Scienza|V|Il Nobel per la Medicina ha premiato una tecnica che controlla i neuroni con la luce.|È l’optogenetica.|w
+Sport|V|Alle Olimpiadi di Milano Cortina l’Italia ha vinto 30 medaglie, un record.|10 ori, 6 argenti, 14 bronzi.|b
+Sport|F|L’Italia ha vinto il medagliere di Milano Cortina.|È arrivata quarta, prima la Norvegia.|b
+Sport|V|Francesca Lollobrigida ha vinto il primo oro italiano dei Giochi il giorno del suo compleanno.|Il 7 febbraio, 35 anni.|o
+Sport|V|Arianna Fontana ha superato il record di medaglie olimpiche di Edoardo Mangiarotti.|14 contro 13.|o
+Sport|F|La cerimonia di apertura delle Paralimpiadi invernali si è tenuta in Piazza San Marco.|Si è tenuta all’Arena di Verona.|p
+Sport|V|L’Italia ha di nuovo un campione del mondo di Formula 1, dopo 73 anni.|Kimi Antonelli.|o
+Sport|V|L’Italia ha vinto la sua quarta Coppa Davis consecutiva.|Quattro di fila.|b
+Sport|F|L’Argentina ha vinto i Mondiali di calcio ai rigori.|Ha vinto la Spagna 1-0 ai supplementari.|z
+Sport|V|Capo Verde, all’esordio ai Mondiali, ha passato i gironi senza vincere una partita.|Era la sua prima volta.|z
+Sport|F|Ai Mondiali hanno partecipato 64 nazionali.|Erano 48, comunque un record.|z
+Sport|V|L’Arsenal ha vinto la Premier League.|Campione d’Inghilterra.|z
+Sport|F|L’Italia è tornata a giocare i Mondiali di calcio.|Terza mancata qualificazione di fila.|i
+Musica|V|Sal Da Vinci ha vinto Sanremo con «Per sempre sì».|76ª edizione.|s
+Musica|F|Sal Da Vinci ha vinto anche l’Eurovision.|È arrivato quinto.|e
+Musica|V|La Bulgaria ha vinto l’Eurovision.|Il Paese vincitore del 2026.|z
+Musica|F|A Sanremo Carlo Conti è stato affiancato da Michelle Hunziker.|La co-conduttrice era Laura Pausini.|s
+Film|V|Jessie Buckley è la prima attrice irlandese a vincere l’Oscar come protagonista.|Per «Hamnet».|v
+Film|F|«I peccatori» (Sinners) ha vinto l’Oscar come miglior film.|Ha vinto «Una battaglia dopo l’altra».|k
+Film|V|Michael B. Jordan ha vinto l’Oscar come miglior attore.|Per «Sinners».|k
+Film|V|I cinema italiani hanno venduto oltre 85 milioni di biglietti.|Circa il 25% in più del 2025.|c
+Film|F|Il film che ha incassato di più in Italia è «Avengers: Doomsday».|È «Odissea», 59 milioni.|c
+Società|V|Taylor Swift e Travis Kelce si sono sposati al Madison Square Garden.|Un’arena come sala nozze.|v
+Società|V|Erling Haaland è tornato in Norvegia con un procione imbalsamato che regge una bottiglia di gin.|Il souvenir dei Mondiali.|y
+Società|F|Erling Haaland è tornato in Norvegia con un alligatore al guinzaglio.|Era un procione imbalsamato.|y
+Società|V|Per Halloween Heidi Klum si è travestita da gigantesca mano mozzata.|La sua mano sinistra.|v
+Società|V|Katy Perry definisce Justin Trudeau l’amore della sua vita.|La coppia dell’anno.|y
+Società|F|Harry e Meghan si sono trasferiti in Australia.|Sono tornati in Inghilterra.|y
+Società|V|Le foto delle «nozze» di Zendaya e Tom Holland erano fatte con l’IA.|Ci è cascata anche la nonna di lui.|v
+Cultura|V|Stephen Colbert è tornato in una piccola TV ad accesso pubblico del Michigan.|Ritorno alle origini.|a
+Curiosità|V|In Giappone esiste un verbo per dire che l’IA ti ha rubato il lavoro.|Gyurareru.|j
+Curiosità|F|Gli Stati Uniti importano più vestiti dal Bangladesh che da ogni altro Paese.|Primo è il Vietnam (dato 2025).|j
+Italia|F|Al referendum sulla giustizia ha vinto il Sì.|Ha vinto il No.|i
+Italia|V|Il governo Meloni è diventato il più longevo della Repubblica.|Oltre 1.500 giorni.|d
+Geopolitica|V|USA, Danimarca e Groenlandia hanno firmato un accordo sulla presenza militare americana.|Settembre 2026.|g
+Geopolitica|F|La Danimarca ha venduto la Groenlandia agli Stati Uniti.|La sovranità danese resta.|g
+Geopolitica|V|Gli Stati Uniti hanno catturato il presidente venezuelano Maduro.|Inizio anno.|h
+Finanza|V|La crisi nello Stretto di Hormuz ha contribuito a far impennare i carburanti.|Con la guerra in Medio Oriente.|h
+Vino|V|Secondo le stime OIV l’Italia resta il primo produttore mondiale di vino.|41 milioni di ettolitri.|1
+Vino|F|L’Italia ha fatto una vendemmia record per quantità.|−8% sul 2025, tra le più scarse dal 2000.|1
+Vino|V|In Piemonte le prime uve sono state raccolte entro fine luglio.|Caldo eccezionale.|2
+Vino|F|In Piemonte la vendemmia è cominciata in ritardo, a ottobre.|È iniziata entro fine luglio.|2
+Vino|V|Uiv e Assoenologi hanno deciso di non fare previsioni sulla vendemmia.|Troppa incertezza.|3
+Vino|F|Secondo l’OIV la produzione mondiale supera i 300 milioni di ettolitri.|È tra 220 e 230.|4
+Vino|V|Il Ministero ha prorogato al 2027 le dichiarazioni di vendemmia.|Al 15 gennaio.|5
+Tecnologia|V|Apple ha presentato il suo primo iPhone pieghevole.|Si chiama iPhone Duo.|A
+Tecnologia|F|Il primo iPhone pieghevole in Italia parte da meno di 1.000 euro.|Parte da 2.369 euro.|A
+Tecnologia|F|La nuova Siri con intelligenza artificiale è arrivata subito anche in Italia e in tutta l’UE.|L’UE è rimasta esclusa.|A
+Tecnologia|V|La nuova Siri di Apple si appoggia ai modelli Gemini di Google.|Alleanza tra rivali.|A
+Tecnologia|V|GTA 6 ha incassato oltre 3 miliardi di dollari in 24 ore.|3,79 miliardi.|A
+Tecnologia|F|La corsa all’IA ha fatto crollare il prezzo delle memorie per computer.|I prezzi sono saliti moltissimo.|A
+Tecnologia|V|Il capo di Nvidia si è dimesso ed è tornato dopo circa due settimane.|Jensen Huang.|C
+Tecnologia|V|SpaceX ha recuperato al volo lo stadio superiore di Starship di ritorno dall’orbita.|Prima volta, a novembre.|B
+Tecnologia|V|Una giuria americana ha ritenuto Meta e YouTube responsabili per come sono progettati i social.|Caso sulla salute dei minori.|B
+Tecnologia|F|Nell’UE si discute di vietare i social a chiunque abbia meno di 25 anni.|La soglia è 13 anni.|K
+Finanza|V|SpaceX si è quotata in Borsa raccogliendo 75 miliardi di dollari.|A giugno.|C
+Finanza|F|Elon Musk ha deciso di tenere SpaceX fuori dalla Borsa.|Si è quotata a giugno.|B
+Finanza|V|L’oro ha superato per la prima volta i 5.000 dollari l’oncia.|A gennaio.|D
+Finanza|F|L’oro ha sfondato i 10.000 dollari l’oncia.|Il massimo è circa 5.589.|D
+Finanza|V|L’indice Dow Jones ha toccato quota 50.000.|Tra gennaio e febbraio.|C
+Finanza|F|Con la guerra in Iran il prezzo del petrolio è crollato.|È schizzato in alto.|C
+Libri|V|Il Nobel per la Letteratura è andato alla poetessa canadese Anne Carson.|Poetessa e saggista.|E
+Libri|F|Haruki Murakami ha finalmente vinto il Nobel per la Letteratura.|Ha vinto Anne Carson.|E
+Libri|V|Michele Mari ha vinto il Premio Strega con «I convitati di pietra».|80ª edizione.|G
+Libri|F|Michele Mari ha vinto lo Strega da perfetto sconosciuto, contro ogni pronostico.|Era il super favorito.|G
+Libri|F|Il Premio Strega è stato assegnato a Venezia, in Piazza San Marco.|A Roma, in Campidoglio.|G
+Libri|V|Carmen Gallo ha vinto il Premio Strega Poesia.|Edizione 2026.|H
+Geopolitica|V|Il Nobel per la Pace è andato alla giurista sudafricana Navi Pillay.|Annunciato il 9 ottobre.|E
+Geopolitica|F|Donald Trump ha vinto il Nobel per la Pace.|Ha vinto Navi Pillay.|E
+Cronaca|V|A Ferragosto i ladri hanno rubato opere di Antonello da Messina da un museo.|Al museo di Messina.|I
+Cronaca|F|A Ferragosto è stata rubata la Gioconda dal Louvre.|Il colpo è stato a Messina, con Antonello.|I
+Clima|V|Il 2026 ha visto formarsi un «Super El Niño».|Ufficiale da novembre.|J
+Clima|F|Il 2026 è stato dominato da una fortissima La Niña per tutto l’anno.|Si è passati a El Niño a giugno.|J
+Scienza|F|Il telescopio Roman è partito a bordo di un razzo cinese.|È partito dalla Florida su un Falcon Heavy.|r
+Scienza|F|Nell’equipaggio di Artemis II c’era un astronauta italiano.|C’era il canadese Jeremy Hansen.|z
+Scienza|F|Artemis II è stata la prima missione con equipaggio verso la Luna dal 1999.|La prima dal 1972.|w
+Sport|F|Milano Cortina ha acceso un solo braciere olimpico.|Erano due: Milano e Cortina.|i
+Sport|V|Agli azzurri paralimpici sono andate 16 medaglie, record ai Giochi invernali.|Mai così tante.|i
+Sport|F|Federica Brignone ha saltato le Olimpiadi di Milano Cortina.|Ha vinto l’oro in gigante.|b
+Sport|F|La finale dei Mondiali è stata decisa da un gol di Messi.|Gol di Ferran Torres, Spagna.|z
+Sport|F|I Mondiali di calcio si sono giocati in Arabia Saudita.|Negli USA, in Canada e in Messico.|z
+Musica|V|Sal Da Vinci è nato a New York.|Nel 1969.|s
+Musica|V|A Sanremo il secondo, Sayf, è arrivato a soli 0,3 punti dal vincitore.|22,2% contro 21,9%.|e
+Musica|F|L’Eurovision si è svolto a Roma.|Si è svolto a Vienna.|e
+Film|F|La notte degli Oscar è stata condotta da Ricky Gervais.|Ha condotto Conan O’Brien.|k
+Film|F|Steven Spielberg ha vinto l’Oscar per la miglior regia.|Ha vinto Paul Thomas Anderson.|k
+Film|F|«Bentornati al Sud» è uscito nelle sale a Ferragosto.|È uscito il 25 dicembre.|c
+Film|V|In Italia «Odissea» ha superato i 7 milioni di spettatori.|Primo al botteghino.|c
+Film|F|Nel 2026 gli incassi dei cinema italiani sono calati.|+32%, circa 658 milioni.|c
+Società|F|Taylor Swift si è sposata in una chiesetta di campagna davanti a dieci invitati.|Al Madison Square Garden.|v
+Società|F|Per Halloween Heidi Klum si è travestita da bottiglia di champagne.|Da mano gigante mozzata.|v
+Cultura|F|Stephen Colbert è passato a condurre un telegiornale in Cina.|È andato in una piccola TV del Michigan.|a
+Italia|F|Gli azzurri del calcio sono usciti ai quarti dei Mondiali.|Non si sono qualificati.|i
+Italia|F|L’affluenza al referendum sulla giustizia è rimasta sotto il 30%.|È stata vicina al 59%.|i
+Vino|V|Secondo l’OIV quella europea è una delle tre vendemmie più scarse del secolo.|Circa 137 milioni di ettolitri.|L
+Vino|F|L’Italia ha perso il primato mondiale del vino a favore della Spagna.|L’Italia resta prima.|L
+Vino|F|La vendemmia italiana è partita in media un mese dopo il solito.|Circa dieci giorni prima.|2
+Tecnologia|V|L’iPhone Duo è stato presentato il 9 settembre.|Allo Steve Jobs Theater.|A
+Tecnologia|F|A settembre Apple ha presentato anche il classico iPhone 18 base.|Solo Pro, Pro Max e Duo.|A
+Tecnologia|F|La nuova Siri AI è partita parlando già venti lingue.|All’inizio solo inglese.|A
+Tecnologia|V|Prima di uscire, GTA 6 aveva già venduto oltre 30 milioni di copie.|32,5 milioni.|T
+Tecnologia|F|SpaceX e Tesla si sono fuse in un’unica società.|Le trattative sono finite.|B
+Tecnologia|V|Un guasto alla rete dell’ente dell’aviazione USA ha fermato i voli in tutto il Paese.|Guasto FAA.|B
+Tecnologia|V|Nell’UE hanno iniziato ad applicarsi regole di trasparenza sull’IA.|AI Act.|B
+Tecnologia|F|Il grande vertice sull’IA ospitato dall’India è stato annullato.|Si è tenuto.|T
+Finanza|V|Il titolo SpaceX era partito da 135 dollari.|Prezzo di collocamento.|C
+Finanza|F|Dopo la quotazione, il titolo SpaceX è rimasto praticamente immobile.|Montagne russe.|C
+Finanza|V|Anthropic si è quotata con un’offerta ancora più grande di quella di SpaceX.|81,3 miliardi.|D
+Finanza|F|L’oro ha chiuso novembre ai massimi dell’anno.|Era sceso molto.|D
+Finanza|V|La Francia è diventata un sorvegliato speciale sul mercato dei titoli di Stato.|Crisi degli OAT.|D
+Finanza|F|A guidare la banca centrale USA è arrivato Elon Musk.|La Fed è di Warsh.|D
+Finanza|V|I giganti tech hanno speso in data center centinaia di miliardi di dollari.|Circa 800.|C
+Finanza|F|Il 5 novembre il Nasdaq ha guadagnato il 10% in un giorno.|Ha perso il 5,5%.|C
+Finanza|V|Nvidia ha dichiarato ricavi annuali per oltre 200 miliardi di dollari.|215,9 miliardi.|C
+Scienza|V|Artemis II è partita il primo aprile, e non era uno scherzo.|Da Cape Canaveral.|w
+Scienza|F|Artemis II è atterrata sul lato nascosto della Luna.|L’ha solo sorvolato.|w
+Scienza|V|Il telescopio Roman porta il nome della «madre di Hubble».|Nancy Grace Roman.|O
+Scienza|F|Il telescopio Roman è costato meno di 50 milioni di dollari.|Circa 4,3 miliardi.|O
+Scienza|V|Il telescopio Roman ha una fotocamera da 300 megapixel.|A infrarossi.|O
+Scienza|F|I neutrini del Nobel per la Fisica sono stati scoperti con un telescopio nel deserto del Sahara.|Nel ghiaccio antartico.|w
+Scienza|V|I primi orologi nucleari usano un cristallo illuminato da un laser.|Con torio.|n
+Scienza|F|I nuovi orologi nucleari funzionano con l’uranio arricchito.|Usano torio-229.|n
+Scienza|V|La NASA prevede Artemis III nel 2027.|Test dei lander.|t
+Sport|V|Arianna Fontana ha vinto l’oro nella staffetta mista.|A Milano Cortina.|o
+Sport|V|Lisa Vittozzi ha vinto un oro olimpico nel biathlon.|Inseguimento.|U
+Sport|V|Simone Deromedis ha vinto l’oro nello ski cross.|A Milano Cortina.|U
+Sport|F|Francesca Lollobrigida è tornata da Milano Cortina senza ori.|Ne ha vinti due.|o
+Sport|F|La Norvegia è rimasta senza medaglie a Milano Cortina.|Prima nel medagliere.|b
+Sport|F|L’Italia a Milano Cortina ha vinto più di 20 ori.|Sono 10.|b
+Sport|V|Le Paralimpiadi di Milano Cortina si sono aperte il 6 marzo.|Fino al 15.|p
+Sport|F|Alle Paralimpiadi invernali hanno partecipato solo 10 Paesi.|Sono stati 55.|p
+Sport|V|L’Italia è arrivata prima nel medagliere europeo dell’atletica.|Agli Europei.|b
+Sport|F|La Formula 1 è stata vinta da un pilota Ferrari britannico.|Ha vinto Antonelli.|o
+Sport|V|Taranto ha ospitato i Giochi del Mediterraneo.|Edizione 2026.|W
+Sport|F|Gli Europei di pallavolo maschile si sono giocati tutti in Brasile.|Anche in Italia.|W
+Sport|F|La finale dei Mondiali è finita 5-4.|1-0 ai supplementari.|z
+Sport|V|Il gol che ha deciso i Mondiali è arrivato al 106° minuto.|Ferran Torres.|z
+Sport|F|La Spagna ha vinto il suo primo Mondiale.|È il secondo.|z
+Musica|V|La Laura che ha affiancato Carlo Conti a Sanremo è la Pausini.|Co-conduttrice.|s
+Musica|V|Tra i co-conduttori di Sanremo c’è stato Can Yaman.|La prima serata.|s
+Musica|F|Le Nuove Proposte di Sanremo non sono state assegnate.|Ha vinto Nicolò Filippucci.|s
+Musica|F|A Sanremo i cantanti Big in gara erano solo otto.|Erano 30.|s
+Musica|V|All’Eurovision l’Italia ha raccolto 281 punti.|Quinto posto.|e
+Musica|F|L’Eurovision è arrivato alla sua centesima edizione.|Era la 70ª.|e
+Musica|V|Bad Bunny è stato protagonista dello show del Super Bowl.|Una festa.|v
+Musica|V|Lo show di Bad Bunny aveva ballerini ricoperti d’erba.|Sì, davvero.|y
+Musica|V|Justin Bieber ha fatto una serenata a Billie Eilish sul palco del Coachella.|One Less Lonely Girl.|v
+Musica|F|Al Coachella Billie Eilish ha fischiato Justin Bieber.|Faceva la fan.|v
+Film|V|«Una battaglia dopo l’altra» ha vinto sei Oscar.|Su 13 candidature.|N
+Film|F|«Una battaglia dopo l’altra» ha perso tutti gli Oscar.|Ne ha vinti sei.|N
+Film|V|Sean Penn ha vinto l’Oscar come attore non protagonista.|E non c’era.|k
+Film|V|Amy Madigan ha vinto l’Oscar per «Weapons».|Non protagonista.|k
+Film|F|La cerimonia degli Oscar si è tenuta a Londra.|A Hollywood.|N
+Film|V|«Buen Camino» ha superato i 5 milioni di spettatori nel 2026.|Secondo.|c
+Film|V|Più di un biglietto su quattro in Italia è andato a film italiani.|Il 26,5%.|c
+Film|F|Nessun film di Spider-Man è entrato nel podio italiano.|Brand New Day è terzo.|c
+Film|V|Nathan Fielder ha realizzato un documentario su Elizabeth Holmes.|Di tre ore.|h
+Società|V|La coppia Perry-Trudeau si è mostrata al Tribeca Film Festival.|In pubblico.|y
+Società|V|Al Met Gala Bad Bunny ha indossato Zara.|Scelta low cost.|v
+Società|F|Al Met Gala Beyoncé non si è fatta vedere.|È tornata, in Balmain.|v
+Società|F|La scherzosa controfigura di Heidi Klum ad Halloween era un piede.|Una mano.|v
+Società|F|Taylor Swift ha sposato un pilota di Formula 1.|Travis Kelce, football.|y
+Società|F|Il procione di Haaland reggeva una pizza.|Una bottiglia di gin.|y
+Geopolitica|V|Mamdani è entrato in carica come sindaco di New York a gennaio.|Inizio anno.|M
+Geopolitica|F|Lula ha perso le elezioni in Brasile.|Quarto mandato.|h
+Geopolitica|F|James Talarico ha perso nettamente in Texas.|Ha battuto Paxton.|g
+Geopolitica|V|In Georgia è stata eletta la prima governatrice nera degli USA.|Keisha Lance Bottoms.|h
+Italia|V|Il referendum sulla giustizia si è votato a marzo.|22 e 23.|i
+Italia|V|La Nazionale ha mancato i Mondiali per la terza volta di fila.|Amara realtà.|i
+Italia|F|Il governo Meloni è caduto prima dell’estate.|È il più longevo.|d
+Cronaca|V|A San Marino c’è stato un clamoroso furto nella sede di una banca.|A Faetano.|Y
+Clima|V|A giugno il Venezuela è stato colpito da due forti scosse in poche ore.|24 giugno.|R
+Libri|V|Allo Strega Matteo Nucci è arrivato secondo con un libro intitolato «Platone».|Dietro Mari.|P
+Libri|V|Per la prima volta lo Strega è stato premiato in Campidoglio.|Piazza restaurata.|G
+Libri|F|Michele Mari ha vinto lo Strega con meno di 20 voti.|Ne ha avuti 190.|G
+Libri|V|Michele Mari ha vinto anche lo Strega Giovani.|Doppietta.|P
+Libri|F|«I convitati di pietra» è pubblicato da Mondadori.|È Einaudi.|P
+Libri|F|Anne Carson è una scrittrice australiana.|È canadese.|E
+Libri|F|Navi Pillay, Nobel per la Pace, è un’astronauta.|È una giurista.|E
+Vino|F|La stima OIV per l’Italia è di 80 milioni di ettolitri.|Circa 41.|1
+Vino|V|L’emisfero sud vale circa un quinto del vino mondiale.|Il 21%.|4
+Vino|F|Gli Stati Uniti sono usciti dai primi quattro produttori di vino.|Sono quarti.|4
+Vino|V|L’OIV ha presentato le stime della vendemmia a Digione.|18 novembre.|L
+Vino|F|Anche Spagna, Portogallo e Romania hanno avuto un crollo della produzione.|In ripresa.|L
+Vino|V|In Monferrato l’anticipo è arrivato fino a quindici giorni.|Sul 2025.|2
+Vino|F|In Valle d’Aosta la vendemmia è partita in ritardo di un mese.|In anticipo.|2
+Vino|F|La vendemmia 2026 è stata giudicata semplice e senza incognite.|Tra le più complesse.|3
+Vino|V|L’Italia resta prima al mondo anche con l’8% di vino in meno.|Stima OIV.|1
+Vino|V|A maggio nelle cantine italiane c’erano oltre 50 milioni di ettolitri di giacenze.|53 milioni.|3
+Clima|F|Il «Super El Niño» è un ciclone che colpisce solo l’Italia.|È un fenomeno del Pacifico.|J
+Sport|F|Simone Deromedis ha vinto il suo oro nel curling.|Nello ski cross.|U`.split("\n").map(r=>{const[c,v,q,x,s]=r.split("|");return{c,v:v=="V",q,x,u:SRC[s]}});
+
+let players=["Giocatore 1","Giocatore 2","Giocatore 3","Giocatore 4"],game=[],pts=[],i=0,tm,done,choice,sec=30;
+const $=x=>document.getElementById(x),F=b=>b?"Follia del 2026":"Falso";
+function home(){clearInterval(tm);game=[];$("s").innerHTML="";
+$("m").innerHTML=`<h1>2026<br>Follia o Falso?</h1><p>Nomi dei giocatori, in ordine di turno (separati da virgola)</p><input id="n" value="${players.join(", ")}">
+<div class="row"><select id="cat"><option value="">Tutti i temi</option>${[...new Set(Q.map(q=>q.c))].map(c=>`<option>${c}</option>`).join("")}</select>
+<label>Domande a testa <select id="num"><option>5</option><option selected>10</option><option>20</option><option value="999">Tutte</option></select></label>
+<button onclick="start()">Inizia</button><button onclick="document.documentElement.requestFullscreen()">Schermo intero</button></div>`}
+function start(){players=$("n").value.split(",").map(s=>s.trim()).filter(Boolean).slice(0,12);if(!players.length)players=["Giocatore 1"];
+const c=$("cat").value,p=Q.filter(q=>!c||q.c==c);for(let k=p.length-1;k>0;k--){const j=Math.random()*(k+1)|0;[p[k],p[j]]=[p[j],p[k]]}
+const n=players.length,turni=Math.min(+$("num").value,Math.floor(p.length/n));game=p.slice(0,turni*n);pts=players.map(()=>0);i=0;show()}
+function board(){$("s").innerHTML=players.map((n,t)=>`<div class="team ${t==i%players.length?"now":""}"><b>${pts[t]}</b>${n}</div>`).join("")}
+function show(){clearInterval(tm);done=false;const q=game[i];
+$("m").innerHTML=`<div class="row"><span>${q.c}, domanda ${i+1} di ${game.length}</span><span id="t">${sec}</span></div>
+<h2>Tocca a ${players[i%players.length]}</h2><p id="q">${q.q}</p>
+<div class="row"><button class="ans" id="v" onclick="answer(true)">Follia del 2026</button><button class="ans" id="f" onclick="answer(false)">Falso</button></div>
+<div id="r">&nbsp;</div>`;board();let left=sec;tm=setInterval(()=>{$("t").textContent=--left;if(!left)answer(null)},1000)}
+function answer(a){if(done)return;done=true;choice=a;clearInterval(tm);const q=game[i],ok=a===q.v;if(ok)pts[i%players.length]+=10;
+$(q.v?"f":"v").classList.add("dim");
+$("r").innerHTML=`<p>${a===null?"Tempo scaduto!":ok?"Giusto, +10 punti!":"Sbagliato."} La risposta è: ${F(q.v)}. ${q.x} <a href="${q.u}" target="_blank">Fonte</a></p>
+<div class="row"><button onclick="next()">${i<game.length-1?"Vedi la classifica":"Classifica finale"}</button><button onclick="undo()">Annulla risposta</button></div>`;board()}
+function undo(){if(choice===game[i].v)pts[i%players.length]-=10;show()}
+function next(){if(!done)return;if(++i<game.length)return show();const o=players.map((n,t)=>[n,pts[t]]).sort((a,b)=>b[1]-a[1]);game=[];$("s").innerHTML="";
+$("m").innerHTML=`<h1>Vince ${o.filter(x=>x[1]==o[0][1]).map(x=>x[0]).join(" e ")}</h1>${o.map(x=>`<p id="q">${x[0]}: ${x[1]}</p>`).join("")}<div class="row"><button onclick="home()">Nuova partita</button></div>`}
+onkeydown=e=>{if(!game.length)return;const k=e.key.toLowerCase();if(k=="f")answer(true);if(k=="x")answer(false);if(k==" "){e.preventDefault();next()}};
+home();
+</script>
+<style>
+body{background:#12002e;background-image:radial-gradient(circle at 12% 18%,#ff00a866,transparent 30%),radial-gradient(circle at 88% 12%,#00f0ff55,transparent 28%),radial-gradient(circle at 50% 110%,#ffe60055,transparent 40%),linear-gradient(#00f0ff22 2px,transparent 2px),linear-gradient(90deg,#00f0ff22 2px,transparent 2px);background-size:auto,auto,auto,60px 60px,60px 60px;background-attachment:fixed;padding-bottom:12vh;overflow-x:hidden}
+h1{font-family:Impact,"Avenir Next Condensed",sans-serif;font-size:10vw;text-transform:uppercase;color:#ffe600;text-shadow:.04em .04em #ff00a8,-.04em -.02em #00f0ff,.1em .12em #000;transform:rotate(-2deg);animation:glitch 3s infinite}
+@keyframes glitch{92%{translate:0}94%{translate:-10px 3px;filter:hue-rotate(90deg)}96%{translate:8px -3px}}
+h2{font:4vw Impact,sans-serif;color:#00f0ff;text-shadow:3px 3px #ff00a8;text-transform:uppercase}
+#q{background:#fff;color:#12002e;padding:.6em .8em;border:6px solid #000;box-shadow:14px 14px 0 #ff00a8,26px 26px 0 #00f0ff;transform:rotate(-.6deg)}
+button,input,select{border:4px solid #000;box-shadow:6px 6px 0 #00f0ff;font-weight:800}
+button:hover{translate:-2px -2px;rotate:-1deg}button:active{translate:4px 4px;box-shadow:none}
+button.ans{font:4vw Impact,sans-serif;text-transform:uppercase;background:#ff00a8;box-shadow:10px 10px 0 #ffe600}
+button.ans+button.ans{background:#00d9ff;color:#12002e;box-shadow:10px 10px 0 #7a00ff}
+#t{font:6vw Impact,sans-serif;color:#ffe600;text-shadow:4px 4px #ff00a8;min-width:2em;text-align:right}
+#t.hurry{color:#ff2d55;animation:beat .5s infinite}@keyframes beat{50%{scale:1.3}}
+#m>.row:first-child{justify-content:space-between}
+.team{background:#000a;border:3px solid #00f0ff}.team.now{background:#ffe600;border-color:#ff00a8;translate:0 -8px;box-shadow:0 0 30px #ffe600}
+#r p{background:#000c;padding:.5em .8em;border-left:10px solid #ffe600;margin-bottom:.8em}
+canvas{position:fixed;inset:0;pointer-events:none;z-index:5}
+#joke{position:fixed;top:36%;left:50%;translate:-50% 0;z-index:6;pointer-events:none;width:max-content;max-width:80vw;text-align:center;font:4.5vw Impact,sans-serif;background:#ffe600;color:#12002e;border:6px solid #000;box-shadow:12px 12px 0 #ff00a8;padding:.3em .7em;rotate:-4deg;animation:pop 2.6s forwards}
+@keyframes pop{0%{scale:0}12%{scale:1.2}20%,80%{scale:1;opacity:1}100%{scale:.8;opacity:0}}
+.shake{animation:shake .5s}@keyframes shake{20%,60%{translate:-18px 0}40%,80%{translate:18px 0}}
+#tick{position:fixed;bottom:0;left:0;white-space:nowrap;background:#ff00a8;color:#fff;border-top:5px solid #000;padding:.3em 0;font:2vw Impact,sans-serif;animation:run 40s linear infinite;z-index:4}
+@keyframes run{to{translate:-50% 0}}
+@media(prefers-reduced-motion:reduce){h1,#tick,.shake,#t.hurry{animation:none}}
+</style>
+<canvas id="fx"></canvas><div id="tick"></div>
+<script>
+$("tick").textContent="🎆 BUON 2027! 🥂 Chi sbaglia sparecchia 🍾 Vietato cercare su Google 🤖 Il 2026 è successo davvero (purtroppo) 🪩 Lenticchie obbligatorie 💥 ".repeat(6);
+const cv=$("fx"),g=cv.getContext("2d"),COL=["#ff00a8","#00f0ff","#ffe600","#7cff4f","#fff"],pick=a=>a[Math.random()*a.length|0];
+let P=[],raf;
+function fit(){cv.width=innerWidth;cv.height=innerHeight}onresize=fit;fit();
+function boom(n){for(let b=0;b<n;b++)setTimeout(()=>{const x=cv.width*(.1+Math.random()*.8),y=cv.height*(.1+Math.random()*.5),c=pick(COL);
+for(let k=0;k<90;k++){const a=k/90*6.283,v=2+Math.random()*7;P.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,l:70,c:k%3?c:pick(COL)})}if(!raf)loop()},b*260)}
+function loop(){g.clearRect(0,0,cv.width,cv.height);P=P.filter(p=>p.l-->0);for(const p of P){p.x+=p.vx;p.y+=p.vy;p.vy+=.09;p.vx*=.97;p.vy*=.97;g.globalAlpha=p.l/70;g.fillStyle=p.c;g.fillRect(p.x,p.y,6,6)}raf=P.length?requestAnimationFrame(loop):0}
+const BRAVO=["BOOM! Genio del 2026 🧠","Stappate lo spumante! 🍾","Hai letto i giornali, si vede 🗞️","Mostro! 🔥","Sospetto: hai il telefono sotto il tavolo 📱","Oracolo di Capodanno 🔮"],
+FLOP=["Ma dove sei stato quest’anno? 🛸","Niente lenticchie per te 🥄","Il 2026 ti saluta 👋","Colpa del brindisi 🥂","Sparecchi tu! 🍽️","Errore 404: risposta non trovata 🤖"],
+LENTO=["Ti sei addormentato prima di mezzanotte 😴","Tic tac… BOOM 💣","Il 2027 arriva prima di te 🐌"];
+function joke(t){$("joke")?.remove();if(!t)return;const d=document.createElement("div");d.id="joke";d.textContent=t;document.body.append(d);setTimeout(()=>d.remove(),2600)}
+const _a=answer,_s=show,_n=next,_h=home;
+answer=a=>{if(done)return;_a(a);const ok=a===game[i].v;joke(pick(a===null?LENTO:ok?BRAVO:FLOP));if(ok)boom(5);else{const m=$("m");m.classList.remove("shake");void m.offsetWidth;m.classList.add("shake")}};
+show=()=>{joke();_s()};
+home=()=>{joke();P=[];_h()};
+next=()=>{if(!done)return;_n();if(!game.length){joke("AUGURI! 🎉 Il perdente porta il panettone");boom(16)}};
+setInterval(()=>{const t=$("t");if(t)t.classList.toggle("hurry",!done&&+t.textContent<=10)},200);
+</script>
+<style>
+#rank{position:fixed;inset:0;z-index:4;background:#12002ef5;display:flex;flex-direction:column;align-items:center;justify-content:safe center;gap:1.4vh;padding:3vh 4vw 9vh;overflow:auto}
+#rank h2{rotate:-2deg}
+#rank .pos{flex-shrink:0;width:min(70em,100%);display:flex;align-items:center;gap:1em;background:#fff;color:#12002e;border:4px solid #000;box-shadow:7px 7px 0 #00f0ff;padding:.2em .8em;animation:in .35s backwards}
+#rank .first{background:#ffe600;box-shadow:7px 7px 0 #ff00a8}#rank .last{background:#ff00a8;color:#fff}
+#rank .pos b{font:2.6vw Impact,sans-serif;min-width:2.4em}#rank small{flex:1;font-style:italic}
+@keyframes in{from{translate:-60vw 0}}
+</style>
+<script>
+const TOP=["Il re del cenone 👑","Vola come un tappo di spumante 🍾","Ha il 2027 in tasca 😎","Qualcuno gli controlli il telefono 📱"],
+ULTIMO=["Ultimo: inizia a lavare i piatti 🍽️","Il cotechino ne sa di più 🐷","Forza, c’è sempre il 2027 🫠","Vive sotto una roccia 🪨"],
+MEZZO=["Galleggia come una bollicina 🫧","Né carne né lenticchie 🥄","Zitto zitto, risale 🐢","Il podio ti guarda da lontano 🔭"];
+const _go=next;
+next=()=>{if(!done)return;const box=$("rank");
+if(box){box.remove();return _go()}
+if(i>=game.length-1)return _go();
+joke();
+const o=players.map((n,t)=>({n,p:pts[t]})).sort((a,b)=>b.p-a.p),max=o[0].p,min=o[o.length-1].p;
+const d=document.createElement("div");d.id="rank";d.innerHTML="<h2>Classifica lampo</h2>";
+o.forEach((x,k)=>{const pos=o.findIndex(y=>y.p===x.p)+1,first=max>min&&x.p===max,last=max>min&&x.p===min,
+frase=max===min?"Tutti pari: che noia 🥱":pick(first?TOP:last?ULTIMO:MEZZO);
+const r=document.createElement("div");r.className="pos"+(first?" first":last?" last":"");r.style.animationDelay=k*.07+"s";
+r.innerHTML=`<b>${pos}º</b><span></span><small>${frase}</small><b>${x.p}</b>`;r.querySelector("span").textContent=x.n;d.append(r)});
+const btn=document.createElement("button");btn.textContent="Tocca a "+players[(i+1)%players.length]+"";btn.onclick=()=>next();d.append(btn);
+document.body.append(d)};
+</script>
+</html>
